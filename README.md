@@ -49,7 +49,7 @@ firebase deploy
 ```
 
 ## Live verzija
-`https://ishodi-hamza.web.app` *(provjeri da je link aktivan nakon `firebase deploy`)*
+`https://hamzabejtic11.github.io/ishodi-rashodi-hamza/`
 
 ## Struktura
 ```
