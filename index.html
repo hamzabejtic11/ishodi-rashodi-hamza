@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moj budžet – praćenje prihoda i rashoda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- JAVNI DIO: prikazuje se samo kad korisnik NIJE prijavljen -->
+  <main id="login-view" class="login">
+    <h1>Moj budžet</h1>
+    <p>Bilježi prihode i rashode i uvijek znaj koliko ti je ostalo. Podaci su vidljivi samo tebi.</p>
+    <button id="google-btn" class="btn btn-primary">Prijavi se putem Googlea</button>
+    <p id="login-error" class="error" role="alert"></p>
+  </main>
+
+  <!-- ZAŠTIĆENI DIO: prikazuje se tek nakon prijave -->
+  <div id="app-view" hidden>
+    <header class="topbar">
+      <div class="user">
+        <img id="user-photo" alt="" referrerpolicy="no-referrer">
+        <div>
+          <strong id="user-name"></strong>
+          <span id="user-email"></span>
+        </div>
+      </div>
+      <button id="logout-btn" class="btn">Odjava</button>
+    </header>
+
+    <main class="container">
+      <section class="summary" aria-label="Sažetak">
+        <div class="card"><span>Prihodi</span><b id="sum-income" class="income">0,00 KM</b></div>
+        <div class="card"><span>Rashodi</span><b id="sum-expense" class="expense">0,00 KM</b></div>
+        <div class="card balance"><span>Stanje</span><b id="sum-balance">0,00 KM</b></div>
+      </section>
+
+      <section class="panel">
+        <h2>Nova transakcija</h2>
+        <form id="tx-form">
+          <div class="type-switch" role="radiogroup" aria-label="Vrsta">
+            <label><input type="radio" name="type" value="expense" checked><span>Rashod</span></label>
+            <label><input type="radio" name="type" value="income"><span>Prihod</span></label>
+          </div>
+          <label>Opis
+            <input type="text" id="tx-desc" maxlength="60" required placeholder="npr. Namirnice">
+          </label>
+          <div class="row">
+            <label>Iznos (KM)
+              <input type="number" id="tx-amount" min="0.01" step="0.01" required placeholder="0,00">
+            </label>
+            <label>Datum
+              <input type="date" id="tx-date" required>
+            </label>
+          </div>
+          <label>Kategorija
+            <select id="tx-category"></select>
+          </label>
+          <button type="submit" class="btn btn-primary">Dodaj transakciju</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="list-head">
+          <h2>Transakcije</h2>
+          <select id="filter" aria-label="Filter">
+            <option value="all">Sve</option>
+            <option value="income">Samo prihodi</option>
+            <option value="expense">Samo rashodi</option>
+          </select>
+        </div>
+        <ul id="tx-list" class="tx-list"></ul>
+        <p id="empty" class="empty">Još nema transakcija. Dodaj prvu pomoću obrasca iznad.</p>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
